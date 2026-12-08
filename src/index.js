@@ -42,6 +42,11 @@ function describeStatus(bot) {
 function handleOwnerCommand(bot, username, command) {
   const owner = bot.players[username]?.entity;
 
+  if (['come', 'follow'].includes(command) && bot.health <= 6) {
+    sendChat(bot, 'I am too hurt to move safely. I need to recover first.');
+    return;
+  }
+
   switch (command) {
     case 'help':
       sendChat(bot, 'Owner commands: !come, !follow, !stop, !status, !help.');
@@ -121,6 +126,12 @@ function connect() {
     if (username === bot.username || !isOwner(username)) return;
     const command = parseOwnerCommand(message, config.username);
     if (command) handleOwnerCommand(bot, username, command);
+  });
+
+  bot.on('death', () => {
+    bot.pathfinder.setGoal(null);
+    bot.clearControlStates();
+    log('Emergency stop: bot died.');
   });
 
   bot.on('health', () => {
