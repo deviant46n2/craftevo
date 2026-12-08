@@ -1,26 +1,30 @@
 # CraftEvo Roadmap
 
-This roadmap is intentionally outcome-driven. The first objective is a playable character, not a complete autonomous Minecraft civilization.
+This roadmap is outcome-driven. The first objective is a playable character, not a complete autonomous Minecraft civilization.
 
-## M0 — Foundation selection
+## M0 — Foundation selection (decision recorded)
 
-- Audit candidate Minecraft agent projects and libraries.
-- Check licenses, recent maintenance, supported Minecraft versions, local inference support, architecture, security posture, and extension points.
-- Select a foundation or a minimal combination of components.
-- Pin a reproducible Minecraft/server/runtime compatibility target.
+- [x] Select Mineflayer as the interaction foundation.
+- [x] Select mineflayer-pathfinder for initial navigation.
+- [x] Keep the first prototype deterministic; defer local LLM integration until the game loop is proven.
+- [x] Pin Node and dependency versions for reproducibility.
+- [ ] Continue auditing agent frameworks for reusable ideas without inheriting their unsafe execution models.
 
-**Exit criteria:** documented foundation decision with evidence and a runnable development plan.
+**Decision:** see [ADR 0002 — First prototype foundation](decisions/0002-first-prototype-foundation.md).
 
-## M1 — A character in the world
+## M1 — A character in the world (prototype implemented; integration validation pending)
 
-- Connect to a dedicated local Java server.
-- Spawn a visible player character with a chosen username.
-- Observe nearby players, entities, blocks, and basic inventory state.
-- Communicate through in-game chat.
-- Follow the owner and execute a few deterministic actions.
-- Reconnect safely after a dropped connection.
+- [x] Connect to a dedicated Java server using offline or Microsoft authentication.
+- [x] Spawn a visible player character with a configurable username.
+- [x] Greet players on spawn.
+- [x] Accept a small owner-only command vocabulary.
+- [x] Follow the owner, walk to the owner, stop, and report basic status.
+- [x] Reconnect with capped exponential backoff.
+- [x] Disable autonomous digging, placement, towering, and parkour in navigation.
+- [ ] Run unit tests and validate behavior on the owner's dedicated server.
+- [ ] Record the tested Minecraft/server/runtime versions and real-server results.
 
-**Demonstration:** owner joins the prepared world, sees the bot, talks to it, asks it to follow, and observes it complete a basic task.
+**Demonstration:** owner joins the prepared world, sees the bot, talks to it, asks it to follow, and observes it stop and report status.
 
 ## M2 — Local brain and task control
 
@@ -28,9 +32,9 @@ This roadmap is intentionally outcome-driven. The first objective is a playable 
 - Interpret natural-language instructions.
 - Add task planning, status reporting, pause, resume, and cancellation.
 - Keep model reasoning separate from validated game actions.
-- Add owner authentication for privileged commands.
+- Keep owner authentication on privileged commands.
 
-**Demonstration:** owner gives a multi-step but bounded task in chat; bot plans, executes, and reports verified results.
+**Demonstration:** owner gives a bounded multi-step task in chat; bot plans, executes, and reports verified results.
 
 ## M3 — Character and autonomy
 
