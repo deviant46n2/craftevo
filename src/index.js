@@ -106,10 +106,11 @@ function connect() {
   bot.once('spawn', () => {
     reconnectDelay = config.reconnectMinMs;
     const movements = new Movements(bot);
-    // Walking, jumping and swimming are allowed; autonomous digging/placement/towering are not.
+    // Walking, jumping and swimming are allowed; digging, scaffolding placement, towering and parkour are disabled.
     movements.canDig = false;
     movements.allow1by1towers = false;
     movements.allowParkour = false;
+    movements.scafoldingBlocks = [];
     bot.pathfinder.setMovements(movements);
     log('Spawned. Minecraft ' + bot.version + '; username ' + bot.username + '.');
     sendChat(bot, 'Hello! I am ' + config.username +
