@@ -21,6 +21,8 @@ This roadmap is outcome-driven. The first objective is a playable character, not
 - [x] Follow the owner, walk to the owner, stop, and report basic status.
 - [x] Reconnect with capped exponential backoff.
 - [x] Disable autonomous digging, placement, towering, and parkour in navigation.
+- [x] Add a loopback-only local Paper server setup/start helper with explicit EULA acceptance.
+- [x] Add automated CI for the Node test suite.
 - [ ] Run unit tests and validate behavior on the owner's dedicated server.
 - [ ] Record the tested Minecraft/server/runtime versions and real-server results.
 

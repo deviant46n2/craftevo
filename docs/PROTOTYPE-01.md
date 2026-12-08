@@ -2,90 +2,73 @@
 
 ## Scope
 
-This is the first runnable CraftEvo prototype. It deliberately prioritizes a visible, controllable Minecraft character over LLM autonomy.
+A visible, controllable Minecraft Java player. The prototype uses deterministic commands and deliberately does not claim to be an autonomous AI yet.
 
-The bot can:
-
-- Join a Minecraft Java server using offline or Microsoft authentication.
-- Reconnect after an unexpected disconnect with capped exponential backoff.
-- Greet players when it spawns.
+Capabilities:
+- Join a Java server with offline or Microsoft authentication.
+- Greet players after spawning.
 - Accept a small command vocabulary from one configured owner.
-- Follow the owner, walk to the owner, stop, and report basic status.
-- Navigate without autonomously digging, placing blocks, towering, or parkouring.
-- Stop pathfinding if its health drops to 6/20 or lower.
+- Follow the owner, walk to the owner, stop, and report status.
+- Reconnect with capped exponential backoff.
+- Disable autonomous digging, scaffolding placement, towering, and parkour.
+- Cancel movement when health is critically low or the bot dies.
 
-It does not yet use an LLM, persistent memory, autonomous goals, inventory manipulation, building, or tutorial research. Those are intentionally later milestones.
+There is no LLM, persistent memory, autonomous goal system, inventory management, construction, or tutorial research yet.
 
 ## Requirements
 
 - Node.js 22 or newer.
-- A dedicated Minecraft Java server reachable from this machine.
-- A dedicated test world and a backup before testing.
-- For \`MC_AUTH=offline\`, the server must itself be configured for offline-mode and should bind only to loopback. Never expose an offline-mode server to a LAN or the public internet.
-- For an online-mode server, use \`MC_AUTH=microsoft\` and a legitimate Minecraft account for the bot.
+- A Java runtime compatible with the selected Paper release.
+- A dedicated test world. CraftEvo includes a local Paper server helper; see [Local server setup](LOCAL-SERVER.md).
+- The bundled server is offline-mode and must remain bound to loopback. Never expose it to a LAN or the public internet.
 
-## Install
+## Install and run
 
-\`\`\`bash
-cp .env.example .env
-\`\`\`
+1. Install dependencies: `npm install`.
+2. Set up the local server: `npm run server:setup`. Review https://www.minecraft.net/eula and type `YES` only if you personally agree.
+3. Start the server in terminal one: `npm run server:start`.
+4. In terminal two, create configuration: `cp .env.example .env`.
+5. Set `OWNER_USERNAME` to your exact Java in-game username.
+6. Run `npm test`, then `npm start`.
 
-Edit \`.env\`:
-
-- \`MC_HOST\`: server address (default \`127.0.0.1\`).
-- \`MC_PORT\`: server port (default \`25565\`).
-- \`MC_AUTH\`: \`offline\` or \`microsoft\`.
-- \`BOT_USERNAME\`: visible in-game bot name.
-- \`OWNER_USERNAME\`: exact Java username allowed to issue commands.
-
-Then:
-
-\`\`\`bash
-npm install
-npm test
-npm start
-\`\`\`
-
-For Microsoft authentication, Mineflayer will print a device-login prompt on first launch. Complete it in the browser.
+The default bot settings target `127.0.0.1:25565` and use offline authentication. For a separately managed online-mode server, configure Microsoft authentication and the correct host/port.
 
 ## In-game commands
 
-Only the exact \`OWNER_USERNAME\` may control the bot.
+Only the exact configured `OWNER_USERNAME` may issue commands.
 
 | Chat message | Result |
 | --- | --- |
-| \`!help\` | Show commands |
-| \`!status\` | Report position, health, food, nearby players, and loaded-area villager count |
-| \`!come\` / \`come here\` | Walk to the owner if visible |
-| \`!follow\` / \`follow me\` | Follow the owner |
-| \`!stop\` / \`stay\` | Stop navigation |
+| `!help` | Show commands |
+| `!status` | Report position, health, food, nearby players, and loaded-area villager count |
+| `!come` / `come here` | Walk to the owner if visible |
+| `!follow` / `follow me` | Follow the owner |
+| `!stop` / `stay` | Stop navigation |
 
-This prototype intentionally ignores arbitrary chat and natural-language building requests.
+Arbitrary chat and natural-language building requests are ignored.
 
 ## Acceptance checklist
 
-- [ ] Bot connects to the dedicated test server and appears as a visible player.
+- [ ] Bot connects and appears as a visible player.
 - [ ] Bot greets the world after spawning.
-- [ ] Owner's \`!status\` receives a response.
-- [ ] Owner's \`!come\` makes the bot pathfind to the owner.
-- [ ] Owner's \`!follow\` makes the bot follow while the owner moves.
-- [ ] Owner's \`!stop\` halts navigation.
+- [ ] Owner's `!status` receives a response.
+- [ ] Owner's `!come` makes the bot pathfind to the owner.
+- [ ] Owner's `!follow` makes the bot follow while the owner moves.
+- [ ] Owner's `!stop` halts navigation.
 - [ ] A different player cannot issue control commands.
 - [ ] Disconnecting the bot causes a bounded reconnect attempt.
-- [ ] Low health cancels pathfinding.
-- [ ] \`npm test\` passes.
-
-Record the tested server version, server type, Node version, operating system, and test results before calling this prototype accepted.
+- [ ] Low health and death cancel movement.
+- [ ] `npm test` passes.
+- [ ] Record tested Minecraft/server/Node versions and observed results.
 
 ## Known limitations
 
-- No local model connection yet.
 - Commands are deterministic aliases, not free-form language understanding.
-- No autonomous survival loop; the bot can still be harmed while idle or following.
-- Pathfinding is not a guarantee of arrival. Watch the bot in the test world and report obstacles or repeated failures.
-- The published \`mineflayer-pathfinder\` npm release is older than its upstream development branch. This prototype pins the published 2.4.5 release and treats actual arrival as an integration test rather than assuming navigation succeeded.
-- Villager count is a count of entities in currently loaded chunks, not a census of the entire world.
+- There is no autonomous survival loop; the bot can still be harmed while idle or following.
+- Pathfinding goals are not proof of arrival; watch the bot in the test world.
+- Villager count covers loaded entities only.
+- The published `mineflayer-pathfinder` npm release is older than upstream development. The pinned package must be validated in a real world.
 
 ## Safety
 
-Use a disposable, backed-up test world. Do not give the bot operator/admin privileges. Do not put authentication tokens or server credentials in Git. Keep offline-mode servers bound to loopback only.
+Use a disposable test world and back it up before experiments. Do not grant the bot operator privileges. Never commit `.env`, authentication tokens, credentials, or private server details. Offline-mode usernames are not authenticated; keep the bundled server loopback-only.

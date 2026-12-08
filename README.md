@@ -14,13 +14,21 @@ This is intentionally a deterministic first slice. **There is no LLM, autonomous
 
 ## Quick start
 
-Requirements: Node.js 22+ and a dedicated Minecraft Java test server.
+Requirements: Node.js 22+ and a compatible Java runtime. CraftEvo can provision its own private local test server.
 
 ```bash
 git clone https://github.com/deviant46n2/craftevo.git
 cd craftevo
-git switch prototype/first-playable-character
+git switch prototype/local-server-bootstrap
 npm install
+npm run server:setup
+```
+
+The setup downloads Paper, creates a new loopback-only world, and asks you to review and explicitly accept the Minecraft EULA. Start it in a dedicated terminal with `npm run server:start`. See [Local server setup](docs/LOCAL-SERVER.md).
+
+Then create your local bot configuration:
+
+```bash
 cp .env.example .env
 ```
 
@@ -31,7 +39,7 @@ Edit `.env` and set at least:
 - `BOT_USERNAME` for the visible character name.
 - `OWNER_USERNAME` to your exact Java in-game username.
 
-Then run:
+In a second terminal, run:
 
 ```bash
 npm test
