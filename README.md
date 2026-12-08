@@ -19,12 +19,18 @@ Requirements: Node.js 22+ and a compatible Java runtime. CraftEvo can provision 
 ```bash
 git clone https://github.com/deviant46n2/craftevo.git
 cd craftevo
-git switch prototype/first-playable-character
+git switch prototype/local-server-bootstrap
 npm install
 npm run server:setup
 ```
 
 The setup downloads Paper, creates a new loopback-only world, and asks you to review and explicitly accept the Minecraft EULA. Start it in a dedicated terminal with `npm run server:start`. See [Local server setup](docs/LOCAL-SERVER.md).
+
+Then create your local bot configuration:
+
+```bash
+cp .env.example .env
+```
 
 Edit `.env` and set at least:
 
