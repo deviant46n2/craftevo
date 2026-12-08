@@ -1,0 +1,10 @@
+{
+  "name": "craftevo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first autonomous Minecraft companion",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": { "start": "node src/index.js", "dev": "node --watch src/index.js", "test": "node --test" },
+  "dependencies": { "dotenv": "17.2.3", "mineflayer": "4.39.0", "mineflayer-pathfinder": "2.4.5" }
+}
